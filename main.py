@@ -24,6 +24,17 @@ def main() -> None:
         f.write(SENTENCE)
     os.chmod(OUTPUT_PATH, 0o644)
 
+    # Read-back self-check: the file on disk must be byte-identical to
+    # what was written and within the 1-180 character gate.
+    with open(OUTPUT_PATH, "r", encoding="utf-8", newline="") as f:
+        on_disk = f.read()
+    if on_disk != SENTENCE:
+        raise SystemExit("entry.txt mismatch: on-disk content differs from SENTENCE")
+    if not (1 <= len(on_disk) <= 180):
+        raise SystemExit(
+            f"entry.txt length {len(on_disk)} outside the 1-180 character gate"
+        )
+
 
 if __name__ == "__main__":
     main()
